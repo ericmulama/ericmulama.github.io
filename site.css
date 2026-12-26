@@ -100,6 +100,8 @@ section{padding:74px 0;border-bottom:1px solid var(--line)}
 .gallery figcaption,.ref-figure figcaption,.feature-figure figcaption{padding:10px 4px 2px;color:var(--muted);font-size:.64rem;line-height:1.5}
 .gallery img{width:100%;height:auto}
 .ref-figure{float:right;width:220px;margin:0 0 20px 24px}
+#land-cover .ref-figure{float:none;width:min(100%,600px);margin:0 auto 24px}
+#land-cover .ref-figure img{display:block;width:100%;height:auto}
 .feature-figure{margin:0 0 26px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));border:1px solid var(--line);margin:26px 0}
 .metrics>div{padding:18px 20px;border-right:1px solid var(--line)}
