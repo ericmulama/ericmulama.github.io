@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="description" content="How aerial photos and AI can help us find boats along a coast, and what those photos can tell us about fishing.">
+<meta name="author" content="Erick Mulama Shituku">
+<title>Can AI Spot Boats from Above? &mdash; Erick Mulama Shituku</title>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="article-page">
+<nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="../index.html">Erick Mulama Shituku</a><div class="navlinks"><a href="../index.html">Overview</a><a href="../work.html">Work</a><a href="../writing.html" aria-current="page">Articles</a><a href="../about.html">Experience</a><a href="../index.html#contact">Contact</a></div></div></nav>
+<div class="data-strip" aria-label="Areas of practice"><div class="wrap"><span>GIS &amp; Remote Sensing</span><span>Marine Spatial Planning / Environmental MRV / Spatial Systems</span></div></div>
+<header class="intro">
+  <div class="wrap">
+    <a class="back" href="../writing.html">&larr; All articles</a>
+    <span class="meta">GIS &amp; Remote Sensing &middot; Coastal mapping &middot; <time datetime="2026-12-31">December 2026</time></span>
+    <h1>Can AI Spot Boats from Above?</h1>
+    <p class="dek">How aerial photos and AI can help us find boats along a coast, and what those photos can tell us about fishing.</p>
+    <p class="byline">By Erick Mulama Shituku</p>
+  </div>
+</header>
+<main class="wrap">
+<p>Zoom in on an aerial photo of a coast. Look along the water's edge. Can you tell which narrow shapes are boats? A hull in open water might be easy to spot. The same boat pulled onto a beach can blend into the sand. Now imagine doing that for kilometres of coastline.</p>
+
+<p>This is a job that AI can help with. It can search aerial photos, draw a box around each possible boat, and show a mapper where to look first.</p>
+
+<figure class="diagram">
+  <a href="https://huggingface.co/panoramicgeospatial/rfdetr-boat-detection/blob/4182addcb3216c2929c06ee2fb53586e04e857e2/examples/trynow_pemba_z20_conf0.5.png">
+    <img src="../images/geoai-pemba-zoom20-detections-960.jpg"
+      srcset="../images/geoai-pemba-zoom20-detections-640.jpg 640w,
+              ../images/geoai-pemba-zoom20-detections-960.jpg 960w,
+              ../images/geoai-pemba-zoom20-detections.jpg 1280w"
+      sizes="(max-width: 650px) calc(100vw - 50px), (max-width: 848px) calc(100vw - 66px), 782px"
+      width="1280" height="1280" alt="Yellow model detection boxes around boats on a Pemba Island shore beside mangroves" loading="lazy" decoding="async">
+  </a>
+  <figcaption>A stretch of coast in the Pemba Island study area. Each yellow box marks a possible boat. Imagery provided by the Commission for Lands (COLA) / Revolutionary Government of Zanzibar via <a href="https://openaerialmap.org/">OpenAerialMap</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The detection overlay is from the project&rsquo;s Hugging Face release.</figcaption>
+</figure>
+
+<h2>How does AI know what to look for?</h2>
+
+<p>First, people mark boats in aerial photos. Each box shows the model an example of the shape it needs to find. Photos with no boats also matter. They give the model examples of beaches, rocks, and other things it will see when it searches a new photo.</p>
+
+<p>When the model finds a possible boat, it draws a box around it. If the photo is already lined up with a map, that box can go on the map too. This is one use of geospatial AI, or GeoAI. A mapper can then check the marked places against the photo, correct mistakes, and add boats the model missed.</p>
+
+<h2>How do you search a whole coastline?</h2>
+
+<p>A boat can be a tiny part of a large aerial photo. To keep that detail, the system scans one small section at a time. The sections overlap so a boat cut off at the edge of one section can appear in full in the next. If the model marks the same boat twice, the system can drop the extra box.</p>
+
+<p>Look closely at the yellow boxes in the photo. The number by each box is a confidence score. It tells you how strongly the model favours that detection. A higher cutoff gives a mapper fewer boxes to check, but it can also hide real boats. A lower cutoff gives the mapper more candidates to check, including more mistakes.</p>
+
+<h2>Can the same model work on a different coast?</h2>
+
+<p>Pemba Island was one study area for this work. It gave us a place to see what the model could find in aerial photos of real landing sites. The final model was built for boat detection on coastlines around the world. It learned from aerial photos of different coastal areas, and we tested it on images from Pemba and other coasts.</p>
+
+<p>To see how the model did, we set aside 213 image sections and compared its boxes with boats people had marked. At the chosen cutoff, the model matched 460 of 529 marked boats. It missed 69, and 57 of its boxes did not match a marked boat. Those two kinds of errors matter in different ways. A missed boat may never reach the mapper's review list. An extra box takes time to check.</p>
+
+<p>Some test sections came from the same original aerial surveys as the training images. A stronger test would use photos from new surveys on a coast the model had never seen. It would also ask people to mark the boats before they see the model's boxes.</p>
+
+<p>How well will it work on a coast it has never seen? That depends on what is visible in the photos. Small boats can disappear in a blurry image. Bright water can hide the edge of a hull. Local boats can also look different from those in the training photos. A test on images from the new coast can show how often the model gets it right there.</p>
+
+<h2>What can a map of boats tell us?</h2>
+
+<p>A map can show where boats were visible when a photo was taken. Groups of boats can give a fisheries mapper places to check for landing sites. To find out how people use those boats, or how busy a site is over time, the mapper needs more evidence. Local knowledge and photos taken on different dates can help answer those questions.</p>
+
+<p>Look again at the photo above. If you were checking the yellow boxes, where would you look for boats the model might have missed?</p>
+
+<p>The example comes from <a href="mapping-fishing-boats-pemba-island.html">Mapping Boats in Pemba Island</a> and the coastal boat detection work that followed. The <a href="https://huggingface.co/panoramicgeospatial/rfdetr-boat-detection">open model and example images are on Hugging Face</a>. <a href="from-aerial-imagery-to-boat-annotations.html">See how boats are marked in aerial photos</a>.</p>
+
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Erick Mulama Shituku · Nairobi, Kenya</span><span><a href="../index.html#contact">Contact</a> / <a href="https://www.linkedin.com/in/erickmulama" rel="noopener">LinkedIn</a> / <a href="mailto:ericmulama@gmail.com">Email</a></span></div></footer><script data-goatcounter="https://ericmulama.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
