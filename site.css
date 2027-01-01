@@ -570,3 +570,29 @@ section{padding:74px 0;border-bottom:1px solid var(--line)}
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Kenya land-cover and emissions case study */
+#land-cover .land-cover-intro {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+#land-cover .land-cover-map-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#land-cover .ref-figure a {
+  display: block;
+}
+
+#land-cover .plate-body h4 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+#land-cover .land-cover-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
