@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#0c0c0e">
 <meta name="description" content="Why application-level filtering alone is not enough to keep one tenant&#x27;s data away from another&#x27;s in a multi-tenant system, and how database-level row security closes the gap.">
 <title>Isolating Client Data in a Shared Database System &middot; Erick Mulama Shituku</title>
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=202701-audit">
 </head>
 <body class="article-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="../index.html">Erick Mulama Shituku</a><div class="navlinks"><a href="../index.html">Overview</a><a href="../work.html">Work</a><a href="../writing.html" aria-current="page">Articles</a><a href="../about.html">Experience</a><a href="../index.html#contact">Contact</a></div></div></nav>
 <div class="data-strip" aria-label="Areas of practice"><div class="wrap"><span>GIS &amp; Remote Sensing</span><span>Marine Spatial Planning / Environmental MRV / Spatial Systems</span></div></div>
 
@@ -22,6 +23,7 @@
   </div>
 </header>
 
+<main id="main-content" tabindex="-1">
 <article>
   <div class="wrap">
     <p>When a single system serves multiple organizations from one shared database it is known as multi-tenancy, in such a situation each organization's data must remain completely inaccessible to every other organization. This requirement appears straightforward, but reliably enforcing it requires more than a single safeguard.</p>
@@ -85,6 +87,7 @@
     <p>This two-layer approach applies to any system serving multiple clients from a shared data store. Data isolation should not depend on consistent, error-free implementation across an entire codebase. It should instead be enforced structurally, at the level of the system itself, so that it holds even when an individual implementation does not.</p>
   </div>
 </article>
+</main>
 
 <footer>
   <div class="wrap">
