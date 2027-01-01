@@ -7,61 +7,100 @@
 <meta name="description" content="Technical articles on GIS, remote sensing, marine planning and spatial systems.">
 <meta name="author" content="Erick Mulama Shituku">
 <title>Articles — Erick Mulama Shituku</title>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=202701-articles">
 </head>
 <body class="page page-articles">
 <nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="index.html">Erick Mulama Shituku</a><div class="navlinks"><a href="index.html">Overview</a><a href="work.html">Work</a><a href="writing.html" aria-current="page">Articles</a><a href="about.html">Experience</a><a href="index.html#contact">Contact</a></div></div></nav>
-<div class="data-strip" aria-label="Areas of practice"><div class="wrap"><span>GIS &amp; Remote Sensing</span><span>Marine Spatial Planning / Environmental MRV / Spatial Systems</span></div></div>
 <main>
-<section id="articles">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-num mono">03</span><h2>Articles</h2></div>
-    <p class="sec-intro">Notes on the technical problems that come up in the GIS and spatial-systems work above, written as I run into them.</p>
-    <div class="article-list">
-      <a class="article-card" href="articles/open-geoai-coastal-boat-detection.html">
-        <div class="article-card-main">
-          <time class="article-card-date" datetime="2026-12-31">Dec 31, 2026</time>
-          <h3 class="article-card-title">Can AI Spot Boats from Above?</h3>
-          <p class="article-card-excerpt">How aerial photos and AI can help us find boats along a coast, and what those photos can tell us about fishing.</p>
-        </div>
-        <span class="article-card-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="article-card" href="articles/building-geospatial-database-fleet-telematics.html"><div class="article-card-main"><span class="article-card-date">Nov 23, 2026</span><h3 class="article-card-title">Building a Geospatial Database for Real-Time Fleet Tracking with PostgreSQL, PostGIS and Redis</h3><p class="article-card-excerpt">How I designed FleetPulse's PostgreSQL/PostGIS storage, Redis live state, and background processing to handle continuous vehicle tracking data.</p></div><span class="article-card-arrow">&rarr;</span></a>
-      <a class="article-card" href="articles/from-aerial-imagery-to-boat-annotations.html">
-        <div class="article-card-main">
-          <span class="article-card-date">Nov 16, 2026</span>
-          <h3 class="article-card-title">From Aerial Imagery to Boat Annotations</h3>
-          <p class="article-card-excerpt">A practical guide to selecting imagery, checking overlap, distinguishing screening from object mapping, and preparing reliable geospatial annotations.</p>
-        </div>
-        <span class="article-card-arrow">&rarr;</span>
-      </a>
-      <a class="article-card" href="articles/mapping-fishing-boats-pemba-island.html">
-        <div class="article-card-main">
-          <span class="article-card-date">Oct 12, 2026</span>
-          <h3 class="article-card-title">Mapping Fishing Boats on Pemba Island: From Drone Imagery to AI-Ready Geospatial Data</h3>
-          <p class="article-card-excerpt">Aerial imagery feasibility, the proposed MapSwipe annotation workflow, and the quality checks needed before a reusable GeoAI dataset can be published.</p>
-        </div>
-        <span class="article-card-arrow">&rarr;</span>
-      </a>
-      <a class="article-card" href="articles/reading-the-ocean-before-we-plan-it.html">
-        <div class="article-card-main">
-          <span class="article-card-date">Sep 26, 2026</span>
-          <h3 class="article-card-title">Reading the Ocean Before We Plan It</h3>
-          <p class="article-card-excerpt">How bathymetry, waves, currents and water conditions help planners understand Kenya’s coastal waters, using map layers from the Kwale and Lamu marine spatial planning atlas.</p>
-        </div>
-        <span class="article-card-arrow">&rarr;</span>
-      </a>
-      <a class="article-card" href="articles/isolating-client-data-in-a-shared-database-system.html">
-        <div class="article-card-main">
-          <span class="article-card-date">Sep 25, 2026</span>
-          <h3 class="article-card-title">Isolating Client Data in a Shared Database System</h3>
-          <p class="article-card-excerpt">Why a single application-level filter is never enough to keep one tenant's data away from another's, and how pairing it with database-level row security closes the gap, drawn from building FleetPulse's multi-tenant fleet tracking.</p>
-        </div>
-        <span class="article-card-arrow">&rarr;</span>
-      </a>
+  <header class="articles-intro">
+    <div class="wrap">
+      <h1>Articles</h1>
+      <p>I write about mapping coastlines, working with aerial imagery, and building geospatial software.</p>
     </div>
-  </div>
-</section>
+  </header>
+
+  <section class="articles-featured" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="featured-title">Featured articles</h2></div>
+      <div class="articles-feature-grid">
+        <a class="feature-card" href="articles/open-geoai-coastal-boat-detection.html">
+          <img src="images/geoai-pemba-zoom20-detections-640.jpg"
+            srcset="images/geoai-pemba-zoom20-detections-640.jpg 640w, images/geoai-pemba-zoom20-detections-960.jpg 960w"
+            sizes="(max-width: 650px) calc(100vw - 48px), (max-width: 1228px) calc((100vw - 68px) / 2), 580px"
+            alt="">
+          <div class="feature-card-content">
+            <h3>Can AI Spot Boats from Above?</h3>
+            <p>How a model finds small boats in aerial photos, and why testing it on a different coastline matters.</p>
+            <span class="text-link" aria-hidden="true">Read article →</span>
+          </div>
+        </a>
+        <a class="feature-card" href="articles/building-geospatial-database-fleet-telematics.html">
+          <img src="images/fleetpulse-live-map.jpg" alt="" loading="lazy">
+          <div class="feature-card-content">
+            <h3>How FleetPulse stores and serves GPS data</h3>
+            <p>How PostGIS stores the location history and Redis keeps the latest vehicle positions ready for the live map.</p>
+            <span class="text-link" aria-hidden="true">Read article →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles" class="articles-archive" aria-labelledby="archive-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="archive-title">All articles</h2></div>
+      <div class="article-list">
+        <a class="article-card" href="articles/open-geoai-coastal-boat-detection.html">
+          <div class="article-card-main">
+            <time class="article-card-date" datetime="2026-12-31">Dec 31, 2026</time>
+            <h3 class="article-card-title">Can AI Spot Boats from Above?</h3>
+            <p class="article-card-excerpt">How aerial photos and AI can help us find boats along a coast, and what those photos can tell us about fishing.</p>
+          </div>
+          <span class="article-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="article-card" href="articles/building-geospatial-database-fleet-telematics.html">
+          <div class="article-card-main">
+            <time class="article-card-date" datetime="2026-11-23">Nov 23, 2026</time>
+            <h3 class="article-card-title">Building a Geospatial Database for Real-Time Fleet Tracking with PostgreSQL, PostGIS and Redis</h3>
+            <p class="article-card-excerpt">How I designed FleetPulse's PostgreSQL/PostGIS storage, Redis live state, and background processing to handle continuous vehicle tracking data.</p>
+          </div>
+          <span class="article-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="article-card" href="articles/from-aerial-imagery-to-boat-annotations.html">
+          <div class="article-card-main">
+            <time class="article-card-date" datetime="2026-11-16">Nov 16, 2026</time>
+            <h3 class="article-card-title">From Aerial Imagery to Boat Annotations</h3>
+            <p class="article-card-excerpt">A practical guide to selecting imagery, checking overlap, distinguishing screening from object mapping, and preparing reliable geospatial annotations.</p>
+          </div>
+          <span class="article-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="article-card" href="articles/mapping-fishing-boats-pemba-island.html">
+          <div class="article-card-main">
+            <time class="article-card-date" datetime="2026-10-12">Oct 12, 2026</time>
+            <h3 class="article-card-title">Mapping Fishing Boats on Pemba Island: From Drone Imagery to AI-Ready Geospatial Data</h3>
+            <p class="article-card-excerpt">Aerial imagery feasibility, the proposed MapSwipe annotation workflow, and the quality checks needed before a reusable GeoAI dataset can be published.</p>
+          </div>
+          <span class="article-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="article-card" href="articles/reading-the-ocean-before-we-plan-it.html">
+          <div class="article-card-main">
+            <time class="article-card-date" datetime="2026-09-26">Sep 26, 2026</time>
+            <h3 class="article-card-title">Reading the Ocean Before We Plan It</h3>
+            <p class="article-card-excerpt">How bathymetry, waves, currents and water conditions help planners understand Kenya’s coastal waters, using map layers from the Kwale and Lamu marine spatial planning atlas.</p>
+          </div>
+          <span class="article-card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="article-card" href="articles/isolating-client-data-in-a-shared-database-system.html">
+          <div class="article-card-main">
+            <time class="article-card-date" datetime="2026-09-25">Sep 25, 2026</time>
+            <h3 class="article-card-title">Isolating Client Data in a Shared Database System</h3>
+            <p class="article-card-excerpt">Why a single application-level filter is never enough to keep one tenant's data away from another's, and how pairing it with database-level row security closes the gap, drawn from building FleetPulse's multi-tenant fleet tracking.</p>
+          </div>
+          <span class="article-card-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site-footer"><div class="wrap"><span>© 2026 Erick Mulama Shituku · Nairobi, Kenya</span><span><a href="index.html#contact">Contact</a> / <a href="https://www.linkedin.com/in/erickmulama" rel="noopener">LinkedIn</a> / <a href="mailto:ericmulama@gmail.com">Email</a></span></div></footer><script data-goatcounter="https://ericmulama.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
