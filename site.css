@@ -527,3 +527,46 @@ section{padding:74px 0;border-bottom:1px solid var(--line)}
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Njoro Kubwa water utility GIS case study */
+#water-gis .water-gis-intro {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+#water-gis h4 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+#water-gis .water-gis-priorities {
+  max-width: 980px;
+  margin-top: 26px;
+}
+
+#water-gis .water-gis-priorities dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+#water-gis .water-gis-priorities dl > div {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+#water-gis .water-gis-priorities dt {
+  font-weight: 650;
+}
+
+#water-gis .water-gis-priorities dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 650px) {
+  #water-gis .water-gis-priorities dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
