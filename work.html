@@ -7,7 +7,7 @@
 <meta name="description" content="Selected marine, environmental, water-sector and spatial-systems work.">
 <meta name="author" content="Erick Mulama Shituku">
 <title>Selected Work — Erick Mulama Shituku</title>
-<link rel="stylesheet" href="site.css?v=20261226-lulc">
+<link rel="stylesheet" href="site.css?v=202701-atlas">
 </head>
 <body class="page page-work">
 <nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="index.html">Erick Mulama Shituku</a><div class="navlinks"><a href="index.html">Overview</a><a href="work.html" aria-current="page">Work</a><a href="writing.html">Articles</a><a href="about.html">Experience</a><a href="index.html#contact">Contact</a></div></div></nav>
@@ -18,61 +18,66 @@
     <div class="sec-head"><span class="sec-num mono">01</span><h2>Selected Work</h2></div>
     <p class="sec-intro">Five projects spanning marine spatial planning, coastal imagery and fishing boat mapping, water-sector GIS, national land-cover analysis, and spatial software.</p><nav class="project-index" aria-label="Project index"><a href="#marine-atlas">Marine Spatial Planning Atlas for Kwale &amp; Lamu Counties</a><a href="#water-gis">Enterprise GIS Readiness &amp; Roadmap for Njoro Kubwa Bulk Water Supply</a><a href="#land-cover">National LULC Baselines &amp; GHG/Carbon Accounting</a><a href="#fleetpulse">FleetPulse FMS</a><a href="#pemba">Pemba Island Fishing Boat Mapping</a></nav>
 
-    <!-- PLATE 01 -->
-    <article class="plate" id="marine-atlas">
+    <article class="plate" id="marine-atlas" aria-labelledby="marine-atlas-title">
       <div class="plate-head">
         <div class="plate-title">
-          <h3>Marine Spatial Planning Atlas for Kwale &amp; Lamu Counties</h3>
-          <div class="plate-client">Client: Nairobi Convention Secretariat / UNEP · GIS &amp; Remote Sensing Specialist</div>
+          <h3 id="marine-atlas-title">Marine Spatial Planning Atlas for Kwale &amp; Lamu Counties</h3>
+          <div class="plate-client">Nairobi Convention Secretariat / UNEP · GIS &amp; Remote Sensing Specialist · 2026</div>
         </div>
-        <div class="plate-num mono">PLATE&nbsp;01 · 2026</div>
-      </div>
-      <div class="tags">
-        <span class="tag">PostGIS</span><span class="tag">ArcGIS REST</span><span class="tag">Python</span>
-        <span class="tag">ISO 19115/19139</span><span class="tag">Marine &amp; Coastal GIS</span>
       </div>
       <div class="plate-body">
-        <p>Built the geospatial backbone for Kenya's marine spatial plan across two coastal counties, pulling 17 thematic data layers (bathymetry, coral reefs, mangroves, seagrass, fisheries, marine protected areas, human uses) into a structured PostGIS database, then producing the thematic maps that planners and government officials actually use to make zoning decisions.</p>
-        <ul>
-          <li>Digitised spatial features from planning documents, technical reports, and participatory mapping sessions with coastal communities.</li>
-          <li>Designed a production PostGIS schema (8 schemas, 33 spatial tables, spatial indexes and audit triggers) with a Python ingestion pipeline that auto-discovers and reprojects incoming datasets.</li>
-          <li>Ran the spatial analysis behind the plan: conflict detection between human uses and marine habitats, conservation-gap analysis, and coverage against Kenya's 30×30 biodiversity targets.</li>
-          <li>Authored ISO 19115/19139-compliant metadata for every dataset so the atlas integrates into the national MSP data catalogue.</li>
-        </ul>
+        <p class="atlas-intro">For the Nairobi Convention Secretariat, I brought 17 layers of marine and coastal data into PostGIS and produced planning maps for Kwale and Lamu. The atlas helps planners see where activities such as fishing and tourism overlap with habitats and protected areas.</p>
       </div>
 
-      <div class="gallery">
+      <div class="gallery atlas-lead">
         <figure class="span2">
-          <img src="images/kwale-study-area.jpg" alt="Kwale County study area map showing the MSP planning boundary, coastline, mangroves, seagrass and coral reef along the southern coast">
-          <figcaption><span>Kwale County study area, 786k scale</span><span>WGS 1984 / UTM 37S</span></figcaption>
-        </figure>
-        <figure>
-          <img src="images/lamu-study-area.jpg" alt="Lamu County study area map showing the Lamu Archipelago and its mangrove ecosystem">
-          <figcaption><span>Lamu Archipelago study area</span><span>WGS 1984 / UTM 37S</span></figcaption>
-        </figure>
-        <figure>
-          <img src="images/base-context.jpg" alt="Base context map showing Kenya's territorial sea and exclusive economic zone along the Kwale-Lamu coast">
-          <figcaption><span>Territorial sea &amp; EEZ context</span><span>1:39M</span></figcaption>
-        </figure>
-        <figure>
-          <img src="images/marine-habitats-kwale.jpg" alt="Marine habitats map of Kwale showing mangrove cover, seagrass, coral reef and marine protected areas">
-          <figcaption><span>Marine habitats, Kwale</span><span>Mangrove / seagrass / reef</span></figcaption>
-        </figure>
-        <figure>
-          <img src="images/kwale-human-uses.jpg" alt="Marine human uses map of Kwale showing fisheries, tourism, infrastructure and cultural sites">
-          <figcaption><span>Human uses, Kwale</span><span>Fisheries / tourism / infrastructure</span></figcaption>
+          <a href="images/kwale-study-area.jpg" aria-label="Open the full-size Kwale study area map">
+            <img src="images/kwale-study-area.jpg" alt="Kwale County study area map showing the MSP planning boundary, coastline, mangroves, seagrass and coral reef along the southern coast">
+          </a>
+          <figcaption><strong>Kwale study area.</strong> The planning boundary shows which coastal and offshore areas the atlas covers.</figcaption>
         </figure>
       </div>
 
-      <div class="metrics">
-        <div><span class="num">17</span><span class="lab">thematic data layers</span></div>
-        <div><span class="num">33</span><span class="lab">spatial database tables</span></div>
-        <div><span class="num">2</span><span class="lab">counties mapped</span></div>
-        <div><span class="num">3</span><span class="lab">CRS transforms in the pipeline</span></div>
+      <div class="plate-body">
+        <h4>What the planners needed</h4>
+        <p>To assess possible zones, planners needed to compare habitats, protected areas and human activities on the same geographic base. The data came from planning documents, technical reports and participatory mapping sessions with coastal communities.</p>
+
+        <h4>What I built</h4>
+        <p>I digitised features from those sources and organised the layers into 33 spatial tables. I built a Python pipeline to load and reproject incoming datasets, and documented each layer using ISO 19115/19139 metadata for the national marine spatial planning data catalogue.</p>
+
+        <h4>What the maps help assess</h4>
+        <p>Read the two Kwale maps together to see where fishing, tourism and infrastructure coincide with sensitive habitats or protected areas. I also analysed gaps in protection and assessed coverage against Kenya’s 30×30 biodiversity targets.</p>
       </div>
+
+      <div class="gallery atlas-maps">
+        <figure>
+          <a href="images/marine-habitats-kwale.jpg" aria-label="Open the full-size Kwale marine habitats map">
+            <img src="images/marine-habitats-kwale.jpg" alt="Marine habitats map of Kwale showing mangrove cover, seagrass, coral reef and marine protected areas" loading="lazy">
+          </a>
+          <figcaption><strong>Habitats and protection.</strong> Compare the location of mangroves, seagrass and reefs with marine protected-area boundaries.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/kwale-human-uses.jpg" aria-label="Open the full-size Kwale human uses map">
+            <img src="images/kwale-human-uses.jpg" alt="Marine human uses map of Kwale showing fisheries, tourism, infrastructure and cultural sites" loading="lazy">
+          </a>
+          <figcaption><strong>Human uses.</strong> Look for clusters of fishing, tourism and infrastructure along the same stretch of coast.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/lamu-study-area.jpg" aria-label="Open the full-size Lamu study area map">
+            <img src="images/lamu-study-area.jpg" alt="Lamu County study area map showing the Lamu Archipelago and its mangrove ecosystem" loading="lazy">
+          </a>
+          <figcaption><strong>Lamu study area.</strong> The planning boundary places the archipelago and its mangrove-lined channels in context.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/base-context.jpg" aria-label="Open the full-size Kenya maritime boundaries map">
+            <img src="images/base-context.jpg" alt="Base context map showing Kenya's territorial sea and exclusive economic zone along the Kwale-Lamu coast" loading="lazy">
+          </a>
+          <figcaption><strong>National context.</strong> Kenya’s territorial sea and exclusive economic zone show how the two study areas fit within the country’s maritime boundaries.</figcaption>
+        </figure>
+      </div>
+
       <div class="plate-foot">
-        <span>Role: GIS &amp; Remote Sensing Specialist</span>
-        <span>Stack: PostGIS · GeoPandas · ArcGIS Online REST · QGIS · Leaflet</span>
+        <span>Tools: PostGIS · GeoPandas · ArcGIS Online REST · QGIS · Leaflet</span>
       </div>
     </article>
 
