@@ -7,7 +7,7 @@
 <meta name="description" content="Selected marine, environmental, water-sector and spatial-systems work.">
 <meta name="author" content="Erick Mulama Shituku">
 <title>Selected Work — Erick Mulama Shituku</title>
-<link rel="stylesheet" href="site.css?v=202701-atlas">
+<link rel="stylesheet" href="site.css?v=202701-fleetpulse">
 </head>
 <body class="page page-work">
 <nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="index.html">Erick Mulama Shituku</a><div class="navlinks"><a href="index.html">Overview</a><a href="work.html" aria-current="page">Work</a><a href="writing.html">Articles</a><a href="about.html">Experience</a><a href="index.html#contact">Contact</a></div></div></nav>
@@ -174,43 +174,40 @@
       </div>
     </article>
 
-    <!-- PLATE 04 -->
-    <article class="plate" id="fleetpulse">
+    <article class="plate" id="fleetpulse" aria-labelledby="fleetpulse-title">
       <div class="plate-head">
         <div class="plate-title">
-          <h3>FleetPulse FMS</h3>
-          <div class="plate-client">Independent project, in active development · Full-Stack Engineer &amp; Spatial Systems Architect</div>
+          <h3 id="fleetpulse-title">FleetPulse</h3>
+          <div class="plate-client">Independent project in active development · Full-stack engineering</div>
         </div>
-        <div class="plate-num mono">PLATE&nbsp;04 · 2026</div>
-      </div>
-      <div class="tags">
-        <span class="tag">Django / DRF</span><span class="tag">PostGIS</span><span class="tag">Multi-Tenant SaaS</span>
-        <span class="tag">MapLibre GL</span><span class="tag">React 19</span><span class="tag">Redis</span>
       </div>
       <div class="plate-body">
-        <figure class="feature-figure">
-          <img src="images/fleetpulse-live-map.jpg" alt="FleetPulse live fleet tracking dashboard showing real-time vehicle position clusters and a latency chart along a Tanzania trunk route from Morogoro to Dar es Salaam">
-          <figcaption>Live fleet map, Tanzania trunk route · 51 vehicles tracked · MapLibre GL frontend · Real-time position clustering &amp; latency monitoring</figcaption>
-        </figure>
-        <p>FleetPulse is a fleet and logistics platform I'm building from scratch, the whole system this time, not just the GIS layer on top of someone else's product. It's where the geospatial work I do for clients meets the full-stack engineering side: a multi-tenant backend, live GPS telematics, and the mapping and dashboards that turn a moving fleet into something a manager can actually see and act on.</p>
-        <p>Each company's fleet data is isolated twice over: once in the application layer, and again with PostgreSQL row-level security policies at the database itself, so one tenant's vehicles are never reachable from another's session, even by a query that tries to go around the app. Geofences are stored as real PostGIS polygons rather than approximations. Incoming GPS pings get deduplicated, resolved to the right vehicle even when a tracker was reassigned partway through, and streamed live to a MapLibre tracking map on the dashboard.</p>
-        <ul>
-          <li>Multi-tenancy enforced independently at the application and database layers, with cross-tenant read and write attempts actually tested against a live Postgres instance rather than assumed safe.</li>
-          <li>A telematics pipeline handling event deduplication, time-bounded device-to-vehicle resolution, and a Redis-backed live-position store feeding the tracking map.</li>
-          <li>Fourteen domain modules so far, covering fleet and driver management, trip and stop detection, geofencing, fuel tracking, container and shipment logistics, driver safety reporting, and a client-facing portal.</li>
-          <li>438 automated tests, including the cross-tenant isolation tests that matter most for a multi-tenant product.</li>
-        </ul>
+        <p class="fleetpulse-intro">I’m building FleetPulse, a fleet management platform for Tanzania. Its live map shows dispatchers the latest reported locations of their vehicles using GPS updates from onboard trackers.</p>
       </div>
 
-      <div class="metrics">
-        <div><span class="num">76</span><span class="lab">commits shipped</span></div>
-        <div><span class="num">14</span><span class="lab">domain modules</span></div>
-        <div><span class="num">438</span><span class="lab">automated tests</span></div>
-        <div><span class="num">23.5k</span><span class="lab">lines of code</span></div>
+      <div class="gallery fleetpulse-lead">
+        <figure class="span2">
+          <a href="images/fleetpulse-live-map.jpg" aria-label="Open the full-size FleetPulse dashboard screenshot">
+            <img src="images/fleetpulse-live-map.jpg" alt="FleetPulse dashboard showing vehicle position clusters and an update latency chart along the Morogoro to Dar es Salaam corridor" loading="lazy">
+          </a>
+          <figcaption><strong>Live fleet map.</strong> Position clusters along the Morogoro–Dar es Salaam corridor appear alongside a chart showing how quickly GPS updates reach the dashboard.</figcaption>
+        </figure>
       </div>
+
+      <div class="plate-body">
+        <h4>From tracker to map</h4>
+        <p>A GPS update arrives with a tracker ID, a timestamp and coordinates. The backend saves the reading in PostgreSQL and uses the tracker’s assignment history to identify the vehicle. Redis holds the latest position for each vehicle, and the dashboard uses that live data to update its MapLibre map.</p>
+
+        <h4>Two decisions behind the pipeline</h4>
+        <ul>
+          <li><strong>Handle repeated readings.</strong> If a tracker resends an update, the pipeline recognises it as the same event and keeps one record in the vehicle’s location history.</li>
+          <li><strong>Resolve assignments at the time of the reading.</strong> When a tracker moves to another vehicle, a delayed update still belongs to the vehicle that had the tracker when the position was recorded.</li>
+        </ul>
+        <p><a href="articles/building-geospatial-database-fleet-telematics.html">Read how I built the geospatial database →</a></p>
+      </div>
+
       <div class="plate-foot">
-        <span>Role: Solo full-stack engineer &amp; spatial systems architect</span>
-        <span>Stack: Django · DRF · PostgreSQL/PostGIS · Redis · React 19 · MapLibre GL · Docker</span>
+        <span>Tools: Django · PostgreSQL/PostGIS · Redis · React · MapLibre GL</span>
       </div>
     </article>
 

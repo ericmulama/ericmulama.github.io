@@ -387,3 +387,30 @@ section{padding:74px 0;border-bottom:1px solid var(--line)}
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* FleetPulse case study */
+#fleetpulse .fleetpulse-intro {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+#fleetpulse .fleetpulse-lead {
+  max-width: 900px;
+  margin: 24px 0 36px;
+}
+
+#fleetpulse .gallery a {
+  display: block;
+}
+
+#fleetpulse .gallery figcaption {
+  font: 0.9rem/1.55 var(--sans);
+}
+
+#fleetpulse .gallery figcaption strong {
+  color: var(--ink);
+}
+
+#fleetpulse .plate-body h4 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
