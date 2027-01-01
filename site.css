@@ -414,3 +414,30 @@ section{padding:74px 0;border-bottom:1px solid var(--line)}
   margin-bottom: 6px;
   font-size: 1.05rem;
 }
+
+/* Pemba Island imagery feasibility case study */
+#pemba .pemba-intro {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+#pemba .pemba-lead {
+  max-width: 900px;
+  margin: 24px 0 36px;
+}
+
+#pemba .gallery a {
+  display: block;
+}
+
+#pemba .gallery figcaption {
+  font: 0.9rem/1.55 var(--sans);
+}
+
+#pemba .gallery figcaption strong {
+  color: var(--ink);
+}
+
+#pemba .plate-body h4 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
