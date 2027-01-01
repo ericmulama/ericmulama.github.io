@@ -7,7 +7,7 @@
 <meta name="description" content="Selected marine, environmental, water-sector and spatial-systems work.">
 <meta name="author" content="Erick Mulama Shituku">
 <title>Selected Work — Erick Mulama Shituku</title>
-<link rel="stylesheet" href="site.css?v=202701-fleetpulse">
+<link rel="stylesheet" href="site.css?v=202701-pemba">
 </head>
 <body class="page page-work">
 <nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="index.html">Erick Mulama Shituku</a><div class="navlinks"><a href="index.html">Overview</a><a href="work.html" aria-current="page">Work</a><a href="writing.html">Articles</a><a href="about.html">Experience</a><a href="index.html#contact">Contact</a></div></div></nav>
@@ -211,30 +211,37 @@
       </div>
     </article>
 
-    <!-- PLATE 05 -->
-    <article class="plate" id="pemba">
+    <article class="plate" id="pemba" aria-labelledby="pemba-title">
       <div class="plate-head">
         <div class="plate-title">
-          <h3>Pemba Island Fishing Boat Mapping</h3>
-          <div class="plate-client">Ongoing geospatial project · Geospatial Project Lead</div>
+          <h3 id="pemba-title">Pemba Island Fishing Boat Mapping</h3>
+          <div class="plate-client">Pemba Island, Tanzania · Geospatial Project Lead</div>
         </div>
-        <div class="plate-num mono">PLATE&nbsp;05 · 2026–Present</div>
-      </div>
-      <div class="tags">
-        <span class="tag">Drone Imagery</span><span class="tag">QGIS</span><span class="tag">MapSwipe</span><span class="tag">Annotation</span><span class="tag">GeoAI</span>
       </div>
       <div class="plate-body">
-        <p>Leading the geospatial planning for fishing boat mapping on Pemba Island. I inventoried 116 georeferenced aerial images and screened coastal coverage to assess whether the imagery could support a volunteer mapping and GeoAI data workflow.</p>
-        <ul>
-          <li>Visual review of 25 images recorded 1,032 boat sightings; a conservative overlap adjustment gives at least 1,019 distinct visible boats in the reviewed imagery.</li>
-          <li>Preparing the next steps: a raster tile-serving test, a MapSwipe Locate Objects workflow, and a separate validated boat-level annotation process.</li>
-          <li>Coordinating project scope, imagery preparation and quality requirements for an eventual open dataset.</li>
-        </ul>
-        <p><a href="articles/mapping-fishing-boats-pemba-island.html">Read the project article &rarr;</a></p>
+        <p class="pemba-intro">I reviewed aerial imagery of Pemba Island to see where small boats were visible from above and whether the imagery could support volunteer mapping and GeoAI.</p>
       </div>
-      <div class="plate-foot">
-        <span>Role: Geospatial Project Lead</span>
-        <span>Status: feasibility review complete · mapping and annotation planned</span>
+
+      <div class="gallery pemba-lead">
+        <figure class="span2">
+          <a href="images/pemba-article-15.jpg" aria-label="Open the full-size aerial photograph of boats in shallow water">
+            <img src="images/pemba-article-15.jpg" alt="Overhead photograph of small boats in shallow coastal water" loading="lazy">
+          </a>
+          <figcaption><strong>Boats viewed from above.</strong> The outlines of individual boats are visible in the shallow water. Identifying which boats are used for fishing requires additional information.</figcaption>
+        </figure>
+      </div>
+
+      <div class="plate-body">
+        <h4>What I checked</h4>
+        <p>I inventoried 116 georeferenced aerial images and screened their coastal coverage. I then reviewed 25 images by eye to see where individual boats could be distinguished. Boat size, image clarity, shadows and shoreline conditions all affect how easily a boat can be spotted.</p>
+
+        <h4>What the review found</h4>
+        <p>The 25 images contained 1,032 boat sightings. After a conservative adjustment for overlapping images, I estimated at least 1,019 distinct visible boats in the reviewed imagery. That result supports testing an annotation workflow on suitable imagery.</p>
+
+        <h4>Proposed volunteer mapping</h4>
+        <p>The plan is to test whether image tiles can be served reliably, then use MapSwipe to ask volunteers to flag tiles that contain boats. A reviewer would check disagreements. A separate labelling pass would draw and validate a bounding box around each boat for use in object detection.</p>
+
+        <p><a href="articles/mapping-fishing-boats-pemba-island.html">Read the imagery review and proposed methodology →</a></p>
       </div>
     </article>
 
