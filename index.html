@@ -7,11 +7,12 @@
 <meta name="description" content="Maps, spatial databases, and web tools by Erick Mulama Shituku, a geospatial consultant and developer based in Nairobi.">
 <meta name="author" content="Erick Mulama Shituku">
 <title>Erick Mulama Shituku — Geospatial Consultant and Developer</title>
-<link rel="stylesheet" href="site.css?v=202701-home">
+<link rel="stylesheet" href="site.css?v=202701-audit">
 </head>
 <body class="page page-overview">
+<a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation"><div class="wrap nav-inner"><a class="brand" href="index.html">Erick Mulama Shituku</a><div class="navlinks"><a href="index.html" aria-current="page">Overview</a><a href="work.html">Work</a><a href="writing.html">Articles</a><a href="about.html">Experience</a><a href="index.html#contact">Contact</a></div></div></nav>
-<main>
+<main id="main-content" tabindex="-1">
   <header class="hero">
     <div class="wrap hero-inner">
       <div class="hero-text">
@@ -23,7 +24,10 @@
         </div>
       </div>
       <div class="hero-photo">
-        <img src="images/headshot.jpg" alt="Portrait of Erick Mulama Shituku">
+        <img src="images/headshot-240.jpg"
+          srcset="images/headshot-240.jpg 240w, images/headshot-420.jpg 420w"
+          sizes="(max-width: 650px) 108px, 205px"
+          width="240" height="320" alt="Portrait of Erick Mulama Shituku">
       </div>
     </div>
   </header>
@@ -52,7 +56,9 @@
           </div>
         </a>
         <a class="feature-card" href="work.html#pemba">
-          <img src="images/pemba-article-15.jpg" alt="" loading="lazy">
+          <img src="images/pemba-boats-preview-480.jpg"
+            srcset="images/pemba-boats-preview-480.jpg 480w, images/pemba-boats-preview-960.jpg 960w"
+            sizes="(max-width: 650px) calc(100vw - 34px), (max-width: 1228px) calc((100vw - 72px) / 2), 578px" width="480" height="320" alt="" loading="lazy">
           <div class="feature-card-content">
             <p class="project-context">Coastal mapping · Tanzania</p>
             <h3>Fishing Boat Mapping on Pemba</h3>
