@@ -6,7 +6,7 @@
   font-display: swap;
 }
 
-.page-overview.homepage-design {
+.portfolio-design {
   color-scheme: light;
   --canvas: #f4f7f2;
   --surface: #ebf0e9;
@@ -20,33 +20,33 @@
   --sans: "Segoe UI", system-ui, sans-serif;
 }
 
-.homepage-design :is(h1, h2, h3) {
+.portfolio-design :is(h1, h2, h3) {
   font-family: var(--display);
   font-weight: 550;
   letter-spacing: -.025em;
 }
 
-.homepage-design .site-nav .nav-inner {
+.portfolio-design .site-nav .nav-inner {
   min-height: 70px;
 }
 
-.homepage-design .brand {
+.portfolio-design .brand {
   font: 650 1rem/1.2 var(--sans);
   letter-spacing: -.02em;
 }
 
-.homepage-design .brand::before {
+.portfolio-design .brand::before {
   content: none;
 }
 
-.homepage-design .navlinks a {
+.portfolio-design .navlinks a {
   color: var(--muted);
   font: 550 .9rem/1.25 var(--sans);
   letter-spacing: 0;
   text-transform: none;
 }
 
-.homepage-design .navlinks a[aria-current="page"] {
+.portfolio-design .navlinks a[aria-current="page"] {
   color: var(--accent);
 }
 
@@ -111,11 +111,11 @@
   padding-block: clamp(36px, 5.5vw, 70px);
 }
 
-.homepage-design .sec-head {
+.portfolio-design .sec-head {
   margin-bottom: 24px;
 }
 
-.homepage-design .sec-head h2 {
+.portfolio-design .sec-head h2 {
   font-size: clamp(2.05rem, 4vw, 3.3rem);
 }
 
@@ -174,40 +174,40 @@
   max-width: 62ch;
 }
 
-.homepage-design :is(.section-link, .text-link, .article-card-date, .fine, .contact-grid, .site-footer) {
+.portfolio-design :is(.section-link, .text-link, .article-card-date, .fine, .contact-grid, .site-footer) {
   font-family: var(--sans);
   letter-spacing: 0;
   text-transform: none;
 }
 
-.homepage-design :is(.section-link, .text-link) {
+.portfolio-design :is(.section-link, .text-link) {
   font-size: .91rem;
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.homepage-design .article-card {
+.portfolio-design .article-card {
   padding-block: 23px;
 }
 
-.homepage-design .article-card-title {
+.portfolio-design .article-card-title {
   max-width: 44ch;
   font-size: clamp(1.42rem, 2.5vw, 2rem);
 }
 
-.homepage-design .article-card-date {
+.portfolio-design .article-card-date {
   display: block;
   margin-bottom: 4px;
   font-size: .82rem;
   font-weight: 600;
 }
 
-.homepage-design .article-card-excerpt {
+.portfolio-design .article-card-excerpt {
   font-size: 1rem;
 }
 
-.homepage-design #contact {
+.portfolio-design #contact {
   --surface: #23443b;
   --ink: #f8f5ed;
   --muted: #e3ede4;
@@ -219,25 +219,25 @@
   color: var(--ink);
 }
 
-.homepage-design .contact-grid a {
+.portfolio-design .contact-grid a {
   text-underline-offset: 5px;
 }
 
-.homepage-design .contact-grid a:hover {
+.portfolio-design .contact-grid a:hover {
   text-decoration: underline;
 }
 
-.homepage-design .site-footer {
+.portfolio-design .site-footer {
   font-size: .82rem;
   padding-block: 22px 30px;
 }
 
 @media (max-width: 650px) {
-  .homepage-design .site-nav .nav-inner {
+  .portfolio-design .site-nav .nav-inner {
     min-height: auto;
   }
 
-  .homepage-design .navlinks a {
+  .portfolio-design .navlinks a {
     font-size: .83rem;
   }
 
@@ -274,4 +274,147 @@
     max-width: 14ch;
   }
 
+}
+
+.portfolio-design .data-strip .wrap {
+  flex-wrap: wrap;
+  column-gap: 14px;
+  row-gap: 4px;
+  white-space: normal;
+}
+
+.portfolio-design .data-strip {
+  color: var(--muted);
+  font: 500 .8rem/1.45 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.portfolio-design :is(.experience-intro h1, .articles-intro h1, #work .sec-head h1) {
+  margin-bottom: 14px;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 1.05;
+}
+
+.portfolio-design.page-work .sec-head {
+  margin-bottom: 8px;
+}
+
+.portfolio-design.page-work .project-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-block: 26px 40px;
+  padding-block: 6px;
+  border: 0;
+  border-block: 1px solid var(--line);
+  font-family: var(--sans);
+}
+
+.portfolio-design.page-work .project-index a {
+  border: 0;
+  padding: 10px 0;
+  color: var(--accent);
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.portfolio-design.page-work .project-index a:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.portfolio-design.page-work .plate-title h3 {
+  max-width: 29ch;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+
+.portfolio-design .plate-client,
+.portfolio-design .plate-foot {
+  font-family: var(--sans);
+  font-size: .91rem;
+}
+
+.portfolio-design.page-work .plate-body h4 {
+  letter-spacing: -.015em;
+  font-size: 1.17rem;
+}
+
+.portfolio-design.page-work .plate-body a {
+  font: 600 .94rem/1.5 var(--sans);
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-transform: none;
+}
+
+.portfolio-design :is(.tl-item .yr, .tool-list span) {
+  font-family: var(--sans);
+  font-size: .85rem;
+}
+
+.portfolio-design .tl-item h3 {
+  font-size: 1.32rem;
+}
+
+.portfolio-design.page-articles .articles-feature-grid .feature-card {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.portfolio-design.page-articles .articles-feature-grid .feature-card-content {
+  padding-inline: 0;
+}
+
+.portfolio-design.page-articles .articles-feature-grid h3 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+}
+
+.portfolio-design.article-page :is(.intro, .article-header) {
+  padding-block: clamp(34px, 6vw, 76px) clamp(30px, 5vw, 52px);
+}
+
+.portfolio-design.article-page :is(.intro, .article-header) h1 {
+  max-width: 27ch;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.06;
+}
+
+.portfolio-design.article-page :is(.meta, .article-meta, .back, .back-link, figcaption, .gallery-caption) {
+  font-family: var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.portfolio-design.article-page :is(.meta, .article-meta, .back, .back-link) {
+  font-size: .9rem;
+}
+
+.portfolio-design.article-page :is(.back, .back-link, main p a, main li a) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.portfolio-design.article-page :is(main.wrap, article > .wrap) {
+  width: min(100% - 48px, 760px);
+  font-size: 1.05rem;
+  line-height: 1.72;
+}
+
+.portfolio-design.article-page :is(figcaption, .gallery-caption) {
+  font-size: .88rem;
+}
+
+.portfolio-design.article-page .note {
+  border-left: 1px solid var(--accent);
+}
+
+@media (max-width: 650px) {
+  .portfolio-design.article-page :is(main.wrap, article > .wrap) {
+    width: min(100% - 32px, 760px);
+  }
 }
