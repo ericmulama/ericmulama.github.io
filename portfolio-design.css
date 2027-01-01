@@ -326,8 +326,9 @@
   color: var(--ink);
 }
 
-.portfolio-design.page-work .plate-title h3 {
+.portfolio-design.page-work .plate-title h2 {
   max-width: 29ch;
+  margin: 0 0 10px;
   font-size: clamp(2rem, 4vw, 3.3rem);
 }
 
@@ -337,9 +338,12 @@
   font-size: .91rem;
 }
 
-.portfolio-design.page-work .plate-body h4 {
-  letter-spacing: -.015em;
+.portfolio-design.page-work :is(.plate-body, .water-gis-priorities) h3 {
+  margin-bottom: 6px;
+  font-family: var(--sans);
   font-size: 1.17rem;
+  font-weight: 650;
+  letter-spacing: -.015em;
 }
 
 .portfolio-design.page-work .plate-body a {
@@ -383,7 +387,7 @@
   line-height: 1.06;
 }
 
-.portfolio-design.article-page :is(.meta, .article-meta, .back, .back-link, figcaption, .gallery-caption) {
+.portfolio-design.article-page :is(.meta, .article-meta, .byline, .back, .back-link, figcaption, .gallery-caption) {
   font-family: var(--sans);
   letter-spacing: 0;
   text-transform: none;
